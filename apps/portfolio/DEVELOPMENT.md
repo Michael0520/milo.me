@@ -1,90 +1,44 @@
-# Development
+# Portfolio Development
 
-This guide provides instructions on how to set up and run the project locally.
-
-## Prerequisites
-
-Ensure you have the following installed:
-
-- [Node.js](https://nodejs.org/) (Latest LTS version recommended)
-- [pnpm](https://pnpm.io/)
-- [Git](https://git-scm.com/)
-
-## Setup
-
-### 1. Clone the repository
+Run commands from the repository root. Use the Node version in [`.nvmrc`](.nvmrc) and follow the [workspace setup](../../README.md#local-development).
 
 ```bash
-git clone https://github.com/ncdai/chanhdai.com.git minimal-dev-portfolio
-cd minimal-dev-portfolio
+vp install
+vp run michaello-portfolio#dev
 ```
 
-### 2. Install Portless
+Open `http://localhost:3000`. For a production preview, run `vp run michaello-portfolio#build` followed by `vp run michaello-portfolio#start`.
 
-Documentation: [port1355.dev](https://port1355.dev)
+## Configuration
+
+The site has defaults for local development. Add overrides to `apps/portfolio/.env.local` as needed.
+
+| Variable                             | Purpose                                               |
+| ------------------------------------ | ----------------------------------------------------- |
+| `APP_URL`                            | Canonical URL used by site metadata and feeds         |
+| `GITHUB_CONTRIBUTIONS_API_URL`       | Base URL for the GitHub contribution graph service    |
+| `NEXT_PUBLIC_GTM_ID`                 | Optional Google Tag Manager container ID              |
+| `NEXT_PUBLIC_REGISTRY_NAMESPACE`     | Override the default shadcn namespace                 |
+| `NEXT_PUBLIC_REGISTRY_NAMESPACE_URL` | Registry item URL pattern with a `{name}` placeholder |
+
+Keep environment files and credentials out of Git. Variables prefixed with `NEXT_PUBLIC_` are exposed to the browser.
+
+## Test and validate
 
 ```bash
-npm install -g portless
+vp check
+vp test
+vp run michaello-portfolio#check-types
+vp run michaello-portfolio#build
+pnpm --filter michaello-portfolio exec playwright install chromium
+CI=1 vp run michaello-portfolio#test:e2e
 ```
 
-### 3. Install dependencies
+Run the Playwright install when the matching Chromium is missing. On Linux CI, the `test:e2e:install` script also installs browser system dependencies. Playwright starts the production build on port 3100. `CI=1` forces a fresh server. See [`playwright.config.ts`](playwright.config.ts) and [`e2e/`](e2e).
 
-```bash
-pnpm i
-```
+## Update the shadcn registry
 
-### 4. Configure Environment Variables
-
-Create a `.env.local` file based on `.env.example`:
-
-```bash
-cp .env.example .env.local
-```
-
-Then, update the necessary environment variables inside `.env.local`.
-
-### 5. Run the development server
-
-```bash
-pnpm dev
-```
-
-The application should now be available at http://ncdai.localhost:1355
-
-## Building for Production
-
-```bash
-pnpm build
-```
-
-After building, start the application with:
-
-```bash
-NODE_ENV=production pnpm start
-```
-
-## Registry
-
-This project utilizes **shadcn Registry**, which allows you to manage and distribute custom components, hooks, pages, and other files across multiple React projects. By hosting a registry, you can reuse UI components easily without manually copying code between projects.
-
-### Using Registry in other React projects
-
-If you're working on a different React project and want to reuse the custom components from this repository, visit [chanhdai.com/components](https://chanhdai.com/components) for installation instructions and component documentation.
-
-> Note: These components are compatible with [Tailwind CSS v4](https://tailwindcss.com/blog/tailwindcss-v4) and [React 19](https://react.dev/blog/2024/12/05/react-19).
-
-### Registry configuration
-
-Documentation: [shadcn Registry Docs](https://ui.shadcn.com/docs/registry)
-
-Source files:
-
-- `./src/registry`
-
-Before using the registry, run the following command to build and generate the registry JSON files:
-
-```bash
-pnpm registry:build
-```
-
-When running the `npx shadcn add <registry-url>` command, the selected component will be automatically downloaded and integrated into your project.
+1. Edit the source and relevant `_registry.ts` in [`src/registry`](src/registry). Add a preview in `src/registry/examples/` when the item needs one.
+2. For component docs, add an MDX file under `src/features/doc/content/` with `category: components`. Use the slug from the existing registry item's `docs` URL when filling in a missing page.
+3. Run `vp run michaello-portfolio#registry:build` to regenerate the registry files under `src/__registry__/` and `public/r/`.
+4. Preview the component in development and review the generated diff alongside the source change.

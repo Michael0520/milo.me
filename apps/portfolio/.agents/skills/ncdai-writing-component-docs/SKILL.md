@@ -12,16 +12,16 @@ Guide for writing concise, consistent component documentation for this project's
 - Component docs: `src/features/doc/content/{component-name}.mdx`
 - Registry items: `src/registry/components/_registry.ts`
 - Description must be kept in sync between both files.
+- For an existing registry item, check its `docs` URL before naming the MDX file. Its basename becomes the `/components/<slug>` route. Use the existing URL slug when adding a missing page, even if it differs from the registry item name.
 
 ## MDX Document Structure
 
-Component docs follow this section order. Only include sections that are relevant.
+Component docs follow this section order. Only include sections that are relevant. If you add an `image` field, use an existing public image or add the asset to `public/` in the same change.
 
 ```
 ---
 title: Component Name
 description: One concise sentence about what the component does.
-image: https://assets.chanhdai.com/images/blog/{component-name}.webp
 category: components
 createdAt: YYYY-MM-DD
 updatedAt: YYYY-MM-DD
@@ -129,7 +129,7 @@ Each component in `src/registry/components/_registry.ts` must have a `descriptio
   type: "registry:component",
   description: "Same one-sentence description as MDX frontmatter.",
   title: "Component Name",
-  author: "ncdai <dai@chanhdai.com>",
+  // Preserve the original author when adapting an existing component.
   // ...
 }
 ```
@@ -142,4 +142,5 @@ When creating or updating a component doc:
 2. Set the same description in both MDX frontmatter and registry item.
 3. Decide whether `## Features` is needed (non-obvious capabilities).
 4. If adding Features, write 2-4 bullet points following the rules.
-5. Verify section order: Preview -> Features -> Installation -> Usage -> API Reference -> Examples.
+5. Verify the section order and omit optional sections that add no information.
+6. If registry metadata changed, run `vp run michaello-portfolio#registry:build` from the repository root.

@@ -4,7 +4,6 @@ reviews:
   path_filters:
     - "!.agents/**"
     - "!.claude/**"
-    - "!.cursor/**"
     - "!.github/skills/**"
     - "!src/__registry__/**"
     - "!public/**"

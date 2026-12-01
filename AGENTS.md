@@ -1,3 +1,31 @@
+# Repository Guidelines
+
+## Workspace layout
+
+- `apps/portfolio` contains the Next.js site, MDX content in `src/features/doc/content/`, and Playwright specs in `e2e/`. Read the [Portfolio guide](apps/portfolio/AGENTS.md) before editing this workspace.
+- `apps/slides` contains the [Slidev talk sources](apps/slides/README.md). The Portfolio serves their built output from `public/slides/`.
+- `apps/website` is the Vite demo. `packages/utils` contains the TypeScript library and its unit tests.
+
+## Build and test
+
+Run from the repository root with the Node version in [`apps/portfolio/.nvmrc`](apps/portfolio/.nvmrc) and the pnpm version in [`package.json`](package.json).
+
+```bash
+vp install
+vp run michaello-portfolio#dev
+vp check
+vp test
+```
+
+Follow the [development guide](apps/portfolio/DEVELOPMENT.md) for Portfolio builds, Chromium E2E, and registry generation. Use `*.test.ts` for unit tests and `*.spec.ts` for Playwright tests.
+
+## Coding and contributions
+
+- Match nearby TypeScript and naming conventions. Use Oxfmt and Oxlint through `vp check`.
+- Update shared dependency versions in [`pnpm-workspace.yaml`](pnpm-workspace.yaml) and regenerate the root lockfile. Check [Renovate rules](.github/renovate.json) before major upgrades.
+- Use Conventional Commits such as `fix(portfolio): preserve keyboard focus`. Target `main` with a PR that explains the change and lists verification. Include screenshots for visible changes.
+- For task-specific guidance, see the [journal skill](.claude/skills/journal/SKILL.md), [slides skill](.claude/skills/slides/SKILL.md), and [OpenSpec workflows](.claude/commands/opsx/).
+
 <!--VITE PLUS START-->
 
 # Using Vite+, the Unified Toolchain for the Web
