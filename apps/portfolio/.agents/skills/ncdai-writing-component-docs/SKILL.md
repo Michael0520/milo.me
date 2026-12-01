@@ -12,6 +12,7 @@ Guide for writing concise, consistent component documentation for this project's
 - Component docs: `src/features/doc/content/{component-name}.mdx`
 - Registry items: `src/registry/components/_registry.ts`
 - Description must be kept in sync between both files.
+- For an existing registry item, check its `docs` URL before naming the MDX file. Its basename becomes the `/components/<slug>` route. Use the existing URL slug when adding a missing page, even if it differs from the registry item name.
 
 ## MDX Document Structure
 

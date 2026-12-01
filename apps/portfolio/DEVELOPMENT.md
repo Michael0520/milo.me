@@ -39,6 +39,6 @@ Run the Playwright install when the matching Chromium is missing. On Linux CI, t
 ## Update the shadcn registry
 
 1. Edit the source and relevant `_registry.ts` in [`src/registry`](src/registry). Add a preview in `src/registry/examples/` when the item needs one.
-2. For component docs, add an MDX file under `src/features/doc/content/` with `category: components`.
+2. For component docs, add an MDX file under `src/features/doc/content/` with `category: components`. Use the slug from the existing registry item's `docs` URL when filling in a missing page.
 3. Run `vp run michaello-portfolio#registry:build` to regenerate the registry files under `src/__registry__/` and `public/r/`.
 4. Preview the component in development and review the generated diff alongside the source change.
