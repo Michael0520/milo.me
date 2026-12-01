@@ -21,9 +21,9 @@ export function ArticleSelectionShare({ children }: { children: React.ReactNode 
   const contentRef = useRef<HTMLDivElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   const [quote, setQuote] = useState<Quote | null>(null);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
+    const content = contentRef.current;
     let pointerDown = false;
     let timeout: ReturnType<typeof setTimeout>;
 
@@ -128,9 +128,10 @@ export function ArticleSelectionShare({ children }: { children: React.ReactNode 
     window.addEventListener("scroll", hide, { passive: true });
     window.addEventListener("resize", hide);
     window.addEventListener("hashchange", revealQuote);
-    setReady(true);
+    if (content) content.dataset.readingReady = "true";
     update();
     return () => {
+      if (content) content.dataset.readingReady = "false";
       clearTimeout(timeout);
       document.removeEventListener("selectionchange", schedule);
       document.removeEventListener("pointerdown", onPointerDown);
@@ -150,7 +151,7 @@ export function ArticleSelectionShare({ children }: { children: React.ReactNode 
 
   return (
     <>
-      <div ref={contentRef} className="article-content" data-reading-ready={ready}>
+      <div ref={contentRef} className="article-content" data-reading-ready="false">
         {children}
       </div>
       {quote && (

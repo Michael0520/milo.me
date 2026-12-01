@@ -32,7 +32,9 @@ export function AnchorProvider({
 }: AnchorProviderProps) {
   const observer = useMemo(() => new Observer(), []);
 
-  observer.single = single;
+  useEffect(() => {
+    observer.setSingle(single);
+  }, [observer, single]);
 
   useEffect(() => {
     observer.setItems(toc);
@@ -140,10 +142,14 @@ type ChangeListener = (items: TOCItemInfo[]) => void;
 
 class Observer {
   items: TOCItemInfo[] = [];
-  single = false;
 
+  private single = false;
   private observer: IntersectionObserver | null = null;
   private listeners = new Set<ChangeListener>();
+
+  setSingle(single: boolean) {
+    this.single = single;
+  }
 
   listen(listener: ChangeListener) {
     this.listeners.add(listener);

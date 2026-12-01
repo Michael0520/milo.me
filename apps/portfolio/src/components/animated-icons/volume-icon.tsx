@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment } from "react";
 
 interface VolumeIconProps extends React.ComponentProps<"svg"> {
   isAnimating?: boolean;
@@ -9,16 +9,6 @@ interface VolumeIconProps extends React.ComponentProps<"svg"> {
 }
 
 function VolumeIcon({ isAnimating = false, onAnimationComplete, ...props }: VolumeIconProps) {
-  const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    if (isAnimating) {
-      setIsHovered(true);
-    } else {
-      setIsHovered(false);
-    }
-  }, [isAnimating]);
-
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -35,7 +25,7 @@ function VolumeIcon({ isAnimating = false, onAnimationComplete, ...props }: Volu
       <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" />
 
       <AnimatePresence initial={false} mode="wait">
-        {isHovered ? (
+        {isAnimating ? (
           <Fragment key="volume-icon-active">
             <motion.path
               animate={{ opacity: 1, transition: { delay: 0.1 } }}
@@ -46,10 +36,7 @@ function VolumeIcon({ isAnimating = false, onAnimationComplete, ...props }: Volu
               animate={{ opacity: 1, transition: { delay: 0.2 } }}
               d="M19.364 18.364a9 9 0 0 0 0-12.728"
               initial={{ opacity: 0 }}
-              onAnimationComplete={() => {
-                setIsHovered(false);
-                onAnimationComplete?.();
-              }}
+              onAnimationComplete={onAnimationComplete}
             />
           </Fragment>
         ) : (
