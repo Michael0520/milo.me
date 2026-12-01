@@ -1,81 +1,34 @@
-# Michael Lo — Portfolio
+# Michael Lo's Portfolio
 
-Personal portfolio and blog built with Next.js 16, Tailwind CSS 4, and shadcn/ui.
+This pnpm workspace contains Michael Lo's [portfolio and blog](https://www.michaello.me), the Slidev talks published on the site, a Vite demo app, and a small TypeScript library. The portfolio is adapted from [Chánh Đại's portfolio](https://github.com/ncdai/chanhdai.com).
 
-Based on [chanhdai.me](https://chanhdai.me) by [@ncdai](https://github.com/ncdai), customized with new layout, shader background, ML logo animation, talks page, and personal data.
+## Repository structure
 
-**Live:** [milo-vite-plus-website.vercel.app](https://milo-vite-plus-website.vercel.app)
+| Path                                         | Purpose                                                                          |
+| -------------------------------------------- | -------------------------------------------------------------------------------- |
+| [`apps/portfolio`](apps/portfolio/README.md) | Next.js site, MDX articles, personal data, shadcn registry, and Playwright tests |
+| [`apps/slides`](apps/slides/README.md)       | Slidev source decks and shared presentation assets                               |
+| `apps/website`                               | Standalone Vite demo app                                                         |
+| [`packages/utils`](packages/utils/README.md) | TypeScript library and its unit tests                                            |
+| `docs/talks`                                 | Standalone talk material                                                         |
+| `openspec`                                   | Feature proposals, designs, and specifications                                   |
 
-## Stack
+## Local development
 
-- **Framework:** Next.js 16 (App Router, Turbopack)
-- **Styling:** Tailwind CSS 4 + shadcn/ui + Radix UI
-- **Content:** MDX via next-mdx-remote
-- **Animation:** Motion + custom SVG stroke animation
-- **Monorepo:** pnpm workspaces + vite-plus toolchain
-
-## Structure
-
-```
-apps/
-  portfolio/        # Main Next.js site
-    src/
-      app/          # Pages and routes
-      components/   # Shared UI components
-      config/       # Site configuration
-      features/
-        blog/       # Blog components and content
-        portfolio/  # Profile data, types, components
-          data/     # user, projects, talks, tech-stack, social-links
-          types/    # TypeScript type definitions
-          components/ # TalkItem, etc.
-      lib/          # Utilities
-    public/
-      images/       # Static assets
-      slides/       # Slidev presentation builds (published, per-slug)
-  slides/           # Slidev deck sources (per-talk YYYY-MM-DD/), built into portfolio/public/slides/
-  website/          # Landing page (Vite)
-packages/
-  utils/            # Shared utilities
-```
-
-## Development
-
-Toolchain is [Vite+](https://viteplus.dev/) (`vp`). Avoid calling `pnpm` / `npx` directly.
+Use the Node 24 version in [`apps/portfolio/.nvmrc`](apps/portfolio/.nvmrc), the pnpm version in [`package.json`](package.json), and the [Vite+ CLI](https://viteplus.dev/). Run these commands from the repository root.
 
 ```bash
-# Install dependencies
 vp install
-
-# Run dev server (portfolio)
 vp run michaello-portfolio#dev
-
-# Build portfolio
-vp run michaello-portfolio#build
-
-# Format + lint + types (auto-fix)
-vp check --fix
+vp check
+vp test
 ```
 
-## Environment Variables
+The Portfolio app runs at `http://localhost:3000` by default. Use `pnpm run dev` to start the Vite demo instead. See the [Portfolio development guide](apps/portfolio/DEVELOPMENT.md) for configuration, builds, Playwright, and registry generation. See the [Slidev guide](apps/slides/README.md) to preview or build talks.
 
-Copy `apps/portfolio/.env.example` to `apps/portfolio/.env.local` and fill in values.
+## Contributing
 
-Key variables:
-
-- `GITHUB_CONTRIBUTIONS_API_URL` — GitHub contributions graph data
-- `NEXT_PUBLIC_OPENPANEL_CLIENT_ID` — Analytics (optional)
-
-## Dev-Only Features
-
-Components showcase and Blocks are dev-only tools, hidden in production:
-
-- Routes return 404 via `notFound()` in production
-- Nav and command menu items are gated by `process.env.NODE_ENV`
-- Homepage components section is hidden in production
-
-## Content
-
-- **Blog:** MDX files in `apps/portfolio/src/features/doc/content/`
-- **Talks:** Static data in `apps/portfolio/src/features/portfolio/data/talks.ts`, Slidev builds in `public/slides/`
-- **Profile:** All personal data in `apps/portfolio/src/features/portfolio/data/`
+- Match the surrounding code style. Oxfmt and Oxlint run through `vp check`. Run `vp check --fix` when you intend to apply fixes.
+- Put unit tests in `*.test.ts` files and Portfolio browser tests in `apps/portfolio/e2e/*.spec.ts`.
+- Change shared versions in [`pnpm-workspace.yaml`](pnpm-workspace.yaml) and update the root lockfile. Check [Renovate's rules](.github/renovate.json) before major toolchain upgrades.
+- Use Conventional Commits, for example `fix(portfolio): preserve keyboard focus`. Open a PR against `main`, describe the change and verification, link related issues when available, and include screenshots for visual changes.

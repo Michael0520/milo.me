@@ -127,7 +127,7 @@ When creating or updating a block:
 ### Step 5: Rebuild registry
 
 ```bash
-pnpm registry:build
+vp run michaello-portfolio#registry:build
 ```
 
 ## Category Evolution
@@ -158,4 +158,4 @@ pnpm registry:build
 | `src/__registry__/*.json`          | Auto-generated       | ❌ No - rebuild instead |
 | `public/r/*.json`                  | Auto-generated       | ❌ No - rebuild instead |
 
-After updating registry definitions, always run `pnpm registry:build`.
+Run the registry build from the repository root.
