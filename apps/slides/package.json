@@ -35,6 +35,7 @@
     "vis-timeline": "catalog:slides"
   },
   "devDependencies": {
-    "playwright-chromium": "catalog:slides"
+    "playwright-chromium": "catalog:slides",
+    "vite": "catalog:slides"
   }
 }

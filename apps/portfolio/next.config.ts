@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   transpilePackages: ["next-mdx-remote"],
   devIndicators: false,
+  // The portfolio maintains its own AGENTS.md.
+  agentRules: false,
   images: {
     remotePatterns: [
       {
