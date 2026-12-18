@@ -22,7 +22,7 @@ catalog:
   class-variance-authority: ^0.7.1
   clsx: ^2.1.1
   cmdk: ^1.1.1
-  dialkit: ^2.0.0
+  dialkit: ^3.0.0
   geist: ^1.7.2
   jotai: ^3.0.0
   lucide-react: ^1.25.0
